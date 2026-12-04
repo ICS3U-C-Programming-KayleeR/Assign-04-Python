@@ -30,6 +30,14 @@ def main():
                 user_int1 = user_int2
                 user_int2 = temp
 
+            print(
+                "The perfect numbers between {} and {} are: ".format(
+                    user_int1,
+                    user_int2,
+                ),
+                end="",
+            )
+
             for counter in range(user_int1 + 1, user_int2):
                 divisor_sum = 0
                 for divider in range(1, counter):
@@ -37,12 +45,13 @@ def main():
                         divisor_sum = divisor_sum + divider
 
                 if divisor_sum == counter:
-                    print(
-                        "The perfect numbers between {} and {} are: {}".format(
-                            user_int1, user_int2, counter
-                        )
-                    )
+                    if count > 0:
+                        print(" , ", end="")
+                    print(counter, end="")
                     count = count + 1
+
+            print()
+
             if count == 0:
                 print(
                     "There are no perfect numbers between {} and {}".format(

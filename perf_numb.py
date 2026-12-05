@@ -25,11 +25,13 @@ def main():
         if user_int1 <= 0 or user_int2 <= 0:
             print("Integer inputs must be positive whole numbers")
         else:
+            # put the smaller number first to fit the loop
             if user_int1 > user_int2:
                 temp = user_int1
                 user_int1 = user_int2
                 user_int2 = temp
 
+            # display the default message/output
             print(
                 "The perfect numbers between {} and {} are: ".format(
                     user_int1,
@@ -38,13 +40,16 @@ def main():
                 end="",
             )
 
+            # use for loop to find dividers of counter
             for counter in range(user_int1 + 1, user_int2):
                 divisor_sum = 0
                 for divider in range(1, counter):
                     if counter % divider == 0:
                         divisor_sum = divisor_sum + divider
 
+                # use if statement to check if counter is a perfect number
                 if divisor_sum == counter:
+                    # display the perfect numbers at the end of the default message
                     if count > 0:
                         print(" , ", end="")
                     print(counter, end="")
@@ -52,12 +57,14 @@ def main():
 
             print()
 
+            # display this if there are no perfect numbers in range
             if count == 0:
                 print(
                     "There are no perfect numbers between {} and {}".format(
                         user_int1, user_int2
                     )
                 )
+    # handle user error
     except:
         print("Integer inputs must be whole numbers")
 
